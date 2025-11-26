@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkywaveHost - Digital Agency Focused on AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 50 60" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 10 15 Q 15 5, 25 10 Q 35 15, 30 25 Q 25 35, 15 30 Q 10 25, 10 15" stroke="white" stroke-width="2" fill="none"/>
+                        <path d="M 20 40 Q 25 35, 30 40 Q 35 45, 30 50" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span class="logo-text">SKYWAVEHOST</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#web-design" class="nav-link">Web design</a></li>
+                    <li><a href="#ai-automation" class="nav-link">AI Automation</a></li>
+                    <li><a href="#digital-marketing" class="nav-link">Digital marketing</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="cta-button header-cta">+ Request a Quote</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="grid-background"></div>
+        <div class="decorative-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="accent-dot"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-subtitle">GET DISCOVERED ONLINE EFFORTLESSLY WITH OUR</p>
+                <h1 class="hero-title">DIGITAL AGENCY</h1>
+                <p class="hero-focus">FOCUSED ON:</p>
+                <h2 class="hero-feature">
+                    <span class="typing-text">AI</span><span class="cursor">|</span>
+                </h2>
+                <button class="cta-button hero-cta">Request a Quote →</button>
+            </div>
+        </div>
+
+        <!-- Hero Image Section -->
+        <div class="container">
+            <div class="hero-image-wrapper">
+                <div class="hero-image">
+                    <!-- Placeholder for the image - replace with actual image -->
+                    <div class="image-placeholder"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Typing animation for "AI"
+        const typingText = document.querySelector('.typing-text');
+        const cursor = document.querySelector('.cursor');
+        const text = 'AI';
+        let index = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            if (!isDeleting && index <= text.length) {
+                typingText.textContent = text.substring(0, index);
+                index++;
+                setTimeout(typeWriter, 200);
+            } else if (isDeleting && index >= 0) {
+                typingText.textContent = text.substring(0, index);
+                index--;
+                setTimeout(typeWriter, 100);
+            }
+
+            if (index === text.length + 1) {
+                setTimeout(() => {
+                    isDeleting = true;
+                    typeWriter();
+                }, 2000);
+            }
+
+            if (isDeleting && index === 0) {
+                setTimeout(() => {
+                    isDeleting = false;
+                    typeWriter();
+                }, 500);
+            }
+        }
+
+        // Start typing animation
+        setTimeout(typeWriter, 1000);
+
+        // Cursor blink animation
+        setInterval(() => {
+            cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+        }, 530);
+    </script>
+</body>
+</html>
